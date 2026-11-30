@@ -248,9 +248,21 @@ export default function MagazineLibrary() {
       coverAlt: "OCEANS Magazine December 2026 English Christmas cover, Volume 02 Issue 03",
       vol: "December Edition · Vol. 02, Issue 03",
       title: "Christmas, Celebration & Impact",
-      body: "Our Women of the Year 2026, festive fashion, Christmas gift ideas, wellness, relationships and a special holiday message. Read all 146 pages online.",
-      readHref: "/read?issue=december-en&page=1",
-      readLabel: "📖 Read December · Flipbook",
+      body: "Women of the Year 2026, festive fashion, Christmas gift ideas, wellness, relationships and a special holiday message. The corrected English flipbook will be available soon.",
+      href: "https://forms.gle/CYv6BgEiWHZCSRED9",
+      downloadLabel: "Subscribe · December English",
+    },
+    {
+      key: "december-2026-de",
+      quarterTag: "Dezember 2026",
+      langTag: "DE",
+      cover: null,
+      coverAlt: "OCEANS Magazine December 2026 German edition",
+      vol: "Dezember-Ausgabe · Vol. 02, Ausgabe 03",
+      title: "OCEANS Dezember 2026",
+      body: "Die Dezember-Ausgabe erscheint bald. Abonnieren Sie die deutsche Ausgabe über das Formular.",
+      href: "https://forms.gle/ywXSDcSdMU3X1rSv7",
+      downloadLabel: "Abonnieren · Dezember Deutsch",
     },
   ];
 
@@ -289,11 +301,19 @@ export default function MagazineLibrary() {
                   {issue.langTag}
                 </span>
               )}
-              <img
-                src={issue.cover}
-                alt={issue.coverAlt}
-                className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.035]"
-              />
+              {issue.cover ? (
+                <img
+                  src={issue.cover}
+                  alt={issue.coverAlt}
+                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+                />
+              ) : (
+                <div className="h-full w-full flex flex-col items-center justify-center bg-gradient-to-br from-[#08192d] via-[#14344f] to-[#08202e] text-center px-5">
+                  <span className="text-[#eac984] tracking-[0.2em] uppercase text-xs">OCEANS Magazine</span>
+                  <span className="mt-6 text-white text-3xl font-serif leading-tight">December<br/>2026</span>
+                  <span className="mt-4 text-[#eac984] text-sm tracking-[0.18em]">DEUTSCHE AUSGABE</span>
+                </div>
+              )}
             </div>
             <div className="p-[22px] pt-[22px] pb-6 flex flex-col gap-1 flex-1">
               <span className="text-xs text-teal tracking-[0.08em] uppercase font-semibold break-words">
