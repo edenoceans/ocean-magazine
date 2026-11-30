@@ -4,7 +4,7 @@ on:
     branches:
       - feature/december-2026-corrected-trilingual-flipbooks
     paths:
-      - 'OCEANS_December_2026_*_Flipbook_Assets.zip'
+      - 'OCEANS_December_2026_*_Flipbook_Assets*.zip'
       - '.github/workflows/install-corrected-december-2026.yml'
 permissions:
   contents: write
@@ -16,32 +16,32 @@ jobs:
       - name: Unpack and verify 146 pages for all three languages
         run: |
           set -euo pipefail
+          shopt -s nullglob
           for lang in EN FR DE; do
-            archive="OCEANS_December_2026_${lang}_Flipbook_Assets.zip"
-            if [ ! -s "$archive" ]; then
-              echo "Awaiting upload of $archive, no changes yet"
-              exit 0
+            candidates=(OCEANS_December_2026_${lang}_Flipbook_Assets*.zip)
+            if (( ${#candidates[@]} != 1 )); then
+              echo "Expected one ${lang} ZIP; found ${#candidates[@]}"
+              exit 1
             fi
-          done
-          for lang in EN FR DE; do
-            archive="OCEANS_December_2026_${lang}_Flipbook_Assets.zip"
-            unzip -q -o "$archive" -d .
+            archive="${candidates[0]}"
+            test -s "$archive"
             lower="$(echo "$lang" | tr '[:upper:]' '[:lower:]')"
+            unzip -q -o "$archive" -d .
             test -s "public/covers/december-2026-${lower}.webp"
             for n in $(seq 1 146); do
               name="$(printf '%03d' "$n")"
               test -s "public/december-${lower}/${name}.webp"
             done
             test "$(find "public/december-${lower}" -maxdepth 1 -type f -name '*.webp' | wc -l)" -eq 146
+            rm -- "$archive"
           done
-          rm OCEANS_December_2026_{EN,FR,DE}_Flipbook_Assets.zip
       - name: Commit all installed December editions
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/december-en public/december-fr public/december-de public/covers/december-2026-{en,fr,de}.webp
-          git add -u -- 'OCEANS_December_2026_*_Flipbook_Assets.zip'
+          git add -u -- 'OCEANS_December_2026_*_Flipbook_Assets*.zip'
           if ! git diff --cached --quiet; then
             git commit -m "assets: install corrected 146-page December EN FR DE editions"
             git push
