@@ -280,6 +280,36 @@ export default function MagazineLibrary() {
       href: "https://forms.gle/ywXSDcSdMU3X1rSv7",
       downloadLabel: "Abonnieren · Dezember Deutsch",
     },
+    {
+      key: "january-2027-en",
+      quarterTag: "January 2027",
+      langTag: "EN",
+      cover: "/covers/january-2027-en.webp",
+      coverAlt: "OCEANS Magazine January 2027 English cover, Opulence in a Kaftan",
+      vol: "January Edition · Vol. 02, Issue 04",
+      title: "Opulence in a Kaftan",
+      body: "Grow your business in 2027, build profitable cross-border partnerships, explore fashion and identity, and discover new perspectives on wellness and family life. Full flipbook coming soon.",
+    },
+    {
+      key: "january-2027-fr",
+      quarterTag: "Janvier 2027",
+      langTag: "FR",
+      cover: "/covers/january-2027-fr.webp",
+      coverAlt: "Couverture du magazine OCEANS, janvier 2027, édition française, Le faste du caftan",
+      vol: "Édition de janvier · Vol. 02, n° 04",
+      title: "Le faste du caftan",
+      body: "Développer son entreprise en 2027, créer des partenariats internationaux, explorer la mode et le bien-être. Le magazine à feuilleter sera bientôt disponible.",
+    },
+    {
+      key: "january-2027-de",
+      quarterTag: "Januar 2027",
+      langTag: "DE",
+      cover: "/covers/january-2027-de.webp",
+      coverAlt: "OCEANS Magazin Januar 2027, deutsche Ausgabe, Opulenz im Kaftan",
+      vol: "Januar-Ausgabe · Vol. 02, Ausgabe 04",
+      title: "Opulenz im Kaftan",
+      body: "Unternehmenswachstum, grenzüberschreitende Partnerschaften, Mode, Wellness und Familienleben im neuen Jahr. Die Blätterausgabe folgt in Kürze.",
+    },
   ];
 
   return (
