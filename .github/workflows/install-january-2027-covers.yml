@@ -1,0 +1,44 @@
+name: Install January 2027 magazine covers
+on:
+  push:
+    branches:
+      - feature/january-2027-magazine-covers
+    paths:
+      - 'OCEANS_January_2027_Covers*.zip'
+      - '.github/workflows/install-january-2027-covers.yml'
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack original English, French and German January covers
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(OCEANS_January_2027_Covers*.zip)
+          if (( ${#files[@]} == 0 )); then
+            echo "Upload OCEANS_January_2027_Covers.zip to install covers."
+            exit 0
+          fi
+          if (( ${#files[@]} != 1 )); then
+            echo "Expected exactly one cover archive."
+            exit 1
+          fi
+          unzip -q -o "${files[0]}" -d .
+          for lang in en fr de; do
+            test -s "public/covers/january-2027-${lang}.webp"
+          done
+          rm -- "${files[0]}"
+      - name: Commit installed covers
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/covers/january-2027-{en,fr,de}.webp
+          git add -u -- 'OCEANS_January_2027_Covers*.zip'
+          if ! git diff --cached --quiet; then
+            git commit -m "assets: install January 2027 EN FR DE original covers"
+            git push
+          fi
