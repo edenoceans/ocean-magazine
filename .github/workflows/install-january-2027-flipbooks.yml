@@ -1,0 +1,48 @@
+name: Install January 2027 trilingual flipbook pages
+on:
+  push:
+    branches:
+      - feature/january-2027-trilingual-flipbooks-downloads
+    paths:
+      - 'OCEANS_January_2027_*_Flipbook_Assets*.zip'
+      - '.github/workflows/install-january-2027-flipbooks.yml'
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and verify 147 pages in each January language
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for lang in EN FR DE; do
+            candidates=(OCEANS_January_2027_${lang}_Flipbook_Assets*.zip)
+            if (( ${#candidates[@]} != 1 )); then
+              echo "Expected one January ${lang} ZIP; found ${#candidates[@]}"
+              exit 1
+            fi
+            archive="${candidates[0]}"
+            test -s "$archive"
+            lower="$(echo "$lang" | tr '[:upper:]' '[:lower:]')"
+            unzip -q -o "$archive" -d .
+            for n in $(seq 1 147); do
+              name="$(printf '%03d' "$n")"
+              test -s "public/january-${lower}/${name}.webp"
+            done
+            test "$(find "public/january-${lower}" -maxdepth 1 -type f -name '*.webp' | wc -l)" -eq 147
+            test -s "public/covers/january-2027-${lower}.webp"
+            rm -- "$archive"
+          done
+      - name: Commit verified January flipbook pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/january-en public/january-fr public/january-de
+          git add -u -- 'OCEANS_January_2027_*_Flipbook_Assets*.zip'
+          if ! git diff --cached --quiet; then
+            git commit -m "assets: install 147-page January 2027 EN FR DE flipbooks"
+            git push
+          fi

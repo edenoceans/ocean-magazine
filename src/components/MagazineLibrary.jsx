@@ -288,7 +288,11 @@ export default function MagazineLibrary() {
       coverAlt: "OCEANS Magazine January 2027 English cover, Opulence in a Kaftan",
       vol: "January Edition · Vol. 02, Issue 04",
       title: "Opulence in a Kaftan",
-      body: "Grow your business in 2027, build profitable cross-border partnerships, explore fashion and identity, and discover new perspectives on wellness and family life. Full flipbook coming soon.",
+      body: "Grow your business in 2027, build profitable cross-border partnerships, explore fashion and identity, and discover new perspectives on wellness and family life. Read all 147 pages online.",
+      readHref: "/read?issue=january-en&page=1",
+      readLabel: "📖 Read January · Flipbook",
+      href: "https://drive.google.com/file/d/1hNaayb0v2fHKw7M_TyijaJqy7YJtb21-/view?usp=sharing",
+      downloadLabel: "Download January PDF",
     },
     {
       key: "january-2027-fr",
@@ -298,7 +302,11 @@ export default function MagazineLibrary() {
       coverAlt: "Couverture du magazine OCEANS, janvier 2027, édition française, Le faste du caftan",
       vol: "Édition de janvier · Vol. 02, n° 04",
       title: "Le faste du caftan",
-      body: "Développer son entreprise en 2027, créer des partenariats internationaux, explorer la mode et le bien-être. Le magazine à feuilleter sera bientôt disponible.",
+      body: "Développer son entreprise en 2027, créer des partenariats internationaux, explorer la mode et le bien-être. Découvrez les 147 pages en ligne.",
+      readHref: "/read?issue=january-fr&page=1",
+      readLabel: "📖 Lire janvier · Feuilleter",
+      href: "https://drive.google.com/file/d/1J_YTtyWkUWVA0JuxDiPvZRASj45L5tBI/view?usp=sharing",
+      downloadLabel: "Télécharger le PDF de janvier",
     },
     {
       key: "january-2027-de",
@@ -308,7 +316,11 @@ export default function MagazineLibrary() {
       coverAlt: "OCEANS Magazin Januar 2027, deutsche Ausgabe, Opulenz im Kaftan",
       vol: "Januar-Ausgabe · Vol. 02, Ausgabe 04",
       title: "Opulenz im Kaftan",
-      body: "Unternehmenswachstum, grenzüberschreitende Partnerschaften, Mode, Wellness und Familienleben im neuen Jahr. Die Blätterausgabe folgt in Kürze.",
+      body: "Unternehmenswachstum, grenzüberschreitende Partnerschaften, Mode, Wellness und Familienleben im neuen Jahr. Lesen Sie alle 147 Seiten online.",
+      readHref: "/read?issue=january-de&page=1",
+      readLabel: "📖 Januar lesen · Blätterbuch",
+      href: "https://drive.google.com/file/d/19AOTkJBgBEMxjRrp6AgeK12FVM0SW1qL/view?usp=sharing",
+      downloadLabel: "Januar-PDF herunterladen",
     },
   ];
 
